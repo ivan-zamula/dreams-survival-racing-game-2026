@@ -1,0 +1,108 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  color: #f2efe4;
+  background: #111a1b;
+  --muted: #aab9b5;
+  --line: #364745;
+  --amber: #ffba68;
+  --mint: #8dddc6;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+.game { width: min(1120px, 100% - 48px); margin: 0 auto; padding: 28px 0; }
+.masthead { margin-bottom: 20px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2.15rem, 5vw, 4.1rem); line-height: 1.02; letter-spacing: -.055em; }
+.masthead p { margin-top: 8px; color: var(--muted); line-height: 1.4; }
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr .65fr;
+  border: 1px solid var(--line);
+  border-radius: 12px 12px 0 0;
+  background: #1a2626;
+}
+.instrument { min-width: 0; padding: 12px 18px; }
+.instrument + .instrument { border-left: 1px solid var(--line); }
+.instrument h2 { color: var(--muted); font-size: .75rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
+.instrument p { margin: 2px 0 5px; font-size: clamp(1.05rem, 3vw, 1.55rem); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.instrument span { color: var(--muted); font-size: .75em; }
+.wallet output { color: var(--amber); }
+progress { display: block; width: 100%; height: 4px; appearance: none; border: 0; border-radius: 5px; overflow: hidden; background: #374c49; }
+progress::-webkit-progress-bar { background: #374c49; }
+progress::-webkit-progress-value { background: var(--mint); }
+progress::-moz-progress-bar { background: var(--mint); }
+#fuel-meter.low::-webkit-progress-value { background: var(--amber); }
+#fuel-meter.low::-moz-progress-bar { background: var(--amber); }
+
+.scene { position: relative; overflow: hidden; border-inline: 1px solid var(--line); }
+canvas { display: block; width: 100%; height: clamp(265px, 48vw, 490px); background: #243d43; }
+.impact {
+  position: absolute;
+  top: 13px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffe2b7;
+  background: #512e1a;
+  border: 1px solid var(--amber);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-weight: 700;
+  opacity: 0;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.impact.show { opacity: 1; }
+
+.controls, .result {
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  align-items: center;
+  background: #1a2626;
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+}
+.controls { border-radius: 0 0 12px 12px; }
+.instructions, .result p { color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.instructions p + p { margin-top: 3px; }
+kbd { font: inherit; color: #f2efe4; border: 1px solid #536560; border-radius: 4px; padding: 0 4px; white-space: nowrap; }
+button {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--amber);
+  color: #28170c;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 750;
+  min-height: 46px;
+  min-width: 132px;
+  padding: 8px 18px;
+}
+button:hover:not(:disabled) { background: #ffd094; }
+button:focus-visible, #outcome:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+button:disabled { cursor: default; opacity: .6; }
+#throttle { touch-action: none; user-select: none; }
+#throttle.engaged { background: var(--mint); }
+#throttle span { margin-left: .3em; }
+.result { margin-top: 14px; border-radius: 12px; align-items: start; }
+.result h2 { font-size: 1.6rem; }
+.result p { margin-top: 4px; }
+.result button { margin-top: 10px; }
+.upgrade { padding-left: 18px; border-left: 1px solid var(--line); }
+.secondary { background: #30433f; border-color: #56716a; color: #f2efe4; }
+.secondary:hover:not(:disabled) { background: #45635c; }
+
+@media (max-width: 620px) {
+  .game { width: calc(100% - 24px); padding-top: 16px; }
+  .masthead { margin-bottom: 14px; }
+  .masthead p { font-size: .88rem; }
+  .instrument { padding: 8px; }
+  .instrument h2 { font-size: .67rem; }
+  .controls, .result { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; }
+  button { width: 100%; }
+  .upgrade { padding: 12px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+}

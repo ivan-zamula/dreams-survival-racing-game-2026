@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a1b">
+  <title>Последний перегон</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.mjs"></script>
+</head>
+<body>
+  <main class="game">
+    <header class="masthead">
+      <h1>Последний перегон</h1>
+      <p>Пробейте завалы и доберитесь до спасательного поста.</p>
+    </header>
+
+    <section class="dashboard" aria-label="Приборы">
+      <div class="instrument">
+        <h2>Топливо</h2>
+        <p><output aria-live="off" id="fuel">110 / 110</output></p>
+        <progress id="fuel-meter" aria-label="Топливо" value="110" max="110"></progress>
+      </div>
+      <div class="instrument">
+        <h2>Дистанция</h2>
+        <p><output aria-live="off" id="distance">0 / 100</output> <span>м</span></p>
+        <progress id="distance-meter" aria-label="Дистанция" value="0" max="100"></progress>
+      </div>
+      <div class="instrument wallet">
+        <h2>Кредиты</h2>
+        <p><output aria-live="off" id="credits">0</output></p>
+      </div>
+    </section>
+
+    <div class="scene">
+      <canvas id="road" aria-label="Вид сбоку на машину и заброшенную дорогу">
+        Для отображения трассы нужен Canvas 2D.
+      </canvas>
+      <div class="impact" id="impact" aria-hidden="true">Удар · −10 топлива</div>
+    </div>
+
+    <section class="controls" aria-label="Управление заездом">
+      <div class="instructions">
+        <p>На клавиатуре удерживайте <kbd>Пробел</kbd> или <kbd>↑</kbd>. На экране удерживайте кнопку «Газ».</p>
+        <p>Каждый завал отнимает 10 единиц топлива.</p>
+      </div>
+      <button id="start" type="button">Старт</button>
+      <button id="throttle" type="button" disabled hidden>Газ <span aria-hidden="true">↑</span></button>
+    </section>
+
+    <section id="result" class="result" aria-labelledby="outcome" hidden>
+      <div class="run-summary">
+        <h2 id="outcome" tabindex="-1"></h2>
+        <p id="run-details"></p>
+        <button id="retry" type="button">Новая попытка</button>
+      </div>
+      <div class="upgrade">
+        <h3>Увеличенный бак</h3>
+        <p>Емкость 110 → 140 · 75 кредитов</p>
+        <button id="buy" class="secondary" type="button" disabled>Купить бак</button>
+        <p id="purchase-status" role="status"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
